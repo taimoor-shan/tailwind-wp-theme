@@ -1,0 +1,203 @@
+{
+    "key": "group_asset_fields",
+    "title": "Asset Fields",
+    "fields": [
+        {
+            "key": "field_asset_id",
+            "label": "Asset ID",
+            "name": "asset_id",
+            "type": "text",
+            "instructions": "Unique identifier for this asset (e.g., IP-2025-001)",
+            "required": 1,
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_asset_type",
+            "label": "Asset Type",
+            "name": "asset_type",
+            "type": "select",
+            "instructions": "Category of this industrial property",
+            "required": 1,
+            "choices": {
+                "Framework": "Framework",
+                "Patent": "Patent",
+                "Method": "Method",
+                "Documentation": "Documentation"
+            },
+            "default_value": "Documentation",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_asset_status",
+            "label": "Status",
+            "name": "asset_status",
+            "type": "select",
+            "instructions": "Access control status",
+            "required": 1,
+            "choices": {
+                "Draft": "Draft",
+                "Restricted": "Restricted",
+                "Licensed": "Licensed"
+            },
+            "default_value": "Restricted",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_asset_version",
+            "label": "Version / Year",
+            "name": "asset_version",
+            "type": "text",
+            "instructions": "Version number or year of publication",
+            "required": 0,
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_short_overview",
+            "label": "Short Overview",
+            "name": "short_overview",
+            "type": "textarea",
+            "instructions": "Public summary visible to all logged-in users",
+            "required": 1,
+            "rows": 4
+        },
+        {
+            "key": "field_full_description",
+            "label": "Full Description (BB-Licensed Only)",
+            "name": "full_description",
+            "type": "wysiwyg",
+            "instructions": "Detailed documentation - visible only to BB-Licensed members",
+            "required": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1
+        },
+        {
+            "key": "field_download_file_1",
+            "label": "Download File 1",
+            "name": "download_file_1",
+            "type": "file",
+            "instructions": "First downloadable file for licensed users",
+            "required": 0,
+            "return_format": "array",
+            "library": "all"
+        },
+        {
+            "key": "field_download_file_2",
+            "label": "Download File 2",
+            "name": "download_file_2",
+            "type": "file",
+            "instructions": "Second downloadable file for licensed users",
+            "required": 0,
+            "return_format": "array",
+            "library": "all"
+        },
+        {
+            "key": "field_download_file_3",
+            "label": "Download File 3",
+            "name": "download_file_3",
+            "type": "file",
+            "instructions": "Third downloadable file for licensed users",
+            "required": 0,
+            "return_format": "array",
+            "library": "all"
+        },
+        {
+            "key": "field_external_link_1_title",
+            "label": "External Link 1 - Title",
+            "name": "external_link_1_title",
+            "type": "text",
+            "instructions": "Title for first external reference",
+            "required": 0,
+            "wrapper": {
+                "width": "40"
+            }
+        },
+        {
+            "key": "field_external_link_1_url",
+            "label": "External Link 1 - URL",
+            "name": "external_link_1_url",
+            "type": "url",
+            "instructions": "URL for first external reference",
+            "required": 0,
+            "wrapper": {
+                "width": "60"
+            }
+        },
+        {
+            "key": "field_external_link_2_title",
+            "label": "External Link 2 - Title",
+            "name": "external_link_2_title",
+            "type": "text",
+            "instructions": "Title for second external reference",
+            "required": 0,
+            "wrapper": {
+                "width": "40"
+            }
+        },
+        {
+            "key": "field_external_link_2_url",
+            "label": "External Link 2 - URL",
+            "name": "external_link_2_url",
+            "type": "url",
+            "instructions": "URL for second external reference",
+            "required": 0,
+            "wrapper": {
+                "width": "60"
+            }
+        },
+        {
+            "key": "field_external_link_3_title",
+            "label": "External Link 3 - Title",
+            "name": "external_link_3_title",
+            "type": "text",
+            "instructions": "Title for third external reference",
+            "required": 0,
+            "wrapper": {
+                "width": "40"
+            }
+        },
+        {
+            "key": "field_external_link_3_url",
+            "label": "External Link 3 - URL",
+            "name": "external_link_3_url",
+            "type": "url",
+            "instructions": "URL for third external reference",
+            "required": 0,
+            "wrapper": {
+                "width": "60"
+            }
+        },
+        {
+            "key": "field_license_notes",
+            "label": "License Notes (BB-Licensed Only)",
+            "name": "license_notes",
+            "type": "textarea",
+            "instructions": "Internal notes about licensing terms and conditions",
+            "required": 0,
+            "rows": 3
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "asset"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true
+}

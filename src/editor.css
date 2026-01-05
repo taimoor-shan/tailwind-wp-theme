@@ -1,0 +1,25 @@
+/**
+ * Editor Styles (for Gutenberg block editor)
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+}
+
+/* Make editor content area look similar to frontend */
+.editor-styles-wrapper {
+  @apply bg-background text-foreground;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.editor-styles-wrapper .block-editor-block-list__layout {
+  @apply container mx-auto px-4;
+}

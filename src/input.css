@@ -1,0 +1,570 @@
+/**
+ * Main Tailwind CSS Input File
+ * This file is compiled to assets/css/style.css
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* shadcn-compatible CSS Variables */
+@layer base {
+  :root {
+    /* GREEN IP Platform - Institutional Theme */
+    --background: 0 0% 98%;
+    --foreground: 210 6% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 6% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 6% 18%;
+    --primary: 142 71% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 6% 25%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 6% 95%;
+    --muted-foreground: 210 6% 45%;
+    --accent: 142 71% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 210 6% 88%;
+    --input: 210 6% 88%;
+    --ring: 142 71% 35%;
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Component Styles - shadcn-compatible */
+@layer components {
+  /* Button Component */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90;
+    @apply px-4 py-2;
+  }
+
+  .btn-secondary {
+    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80;
+    @apply px-4 py-2;
+  }
+
+  .btn-outline {
+    @apply btn border border-input bg-background hover:bg-accent hover:text-accent-foreground;
+    @apply px-4 py-2;
+  }
+
+  .btn-ghost {
+    @apply btn hover:bg-accent hover:text-accent-foreground;
+    @apply px-4 py-2;
+  }
+
+  .btn-link {
+    @apply btn text-primary underline-offset-4 hover:underline;
+    @apply px-4 py-2;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .btn-lg {
+    @apply px-8 py-3 text-base;
+  }
+
+  /* Card Component */
+  .card {
+    @apply rounded-lg border bg-card text-card-foreground shadow-sm;
+  }
+
+  .card-header {
+    @apply flex flex-col space-y-1.5 p-6;
+  }
+
+  .card-title {
+    @apply text-2xl font-semibold leading-none tracking-tight;
+  }
+
+  .card-description {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .card-content {
+    @apply p-6 pt-0;
+  }
+
+  .card-footer {
+    @apply flex items-center p-6 pt-0;
+  }
+
+  /* Input Component */
+  .input {
+    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm;
+    @apply ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium;
+    @apply placeholder:text-muted-foreground;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Badge Component */
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  }
+
+  .badge-default {
+    @apply badge border-transparent bg-primary text-primary-foreground hover:bg-primary/80;
+  }
+
+  .badge-secondary {
+    @apply badge border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80;
+  }
+
+  .badge-outline {
+    @apply badge text-foreground;
+  }
+
+  /* Alert Component */
+  .alert {
+    @apply relative w-full rounded-lg border p-4;
+  }
+
+  .alert-destructive {
+    @apply alert border-destructive/50 text-destructive;
+  }
+
+  /* WordPress-specific Utilities */
+  .wp-block {
+    @apply max-w-none;
+  }
+
+  .alignwide {
+    @apply mx-auto max-w-screen-xl;
+  }
+
+  .alignfull {
+    @apply w-screen relative left-1/2 right-1/2 -mx-[50vw];
+  }
+
+  .alignleft {
+    @apply float-left mr-4 mb-4;
+  }
+
+  .alignright {
+    @apply float-right ml-4 mb-4;
+  }
+
+  .aligncenter {
+    @apply mx-auto text-center block;
+  }
+
+  /* GREEN IP Platform - Institutional Components */
+  
+  /* Trust indicator strip */
+  .trust-strip {
+    @apply border-t border-b border-charcoal-200 bg-white py-6;
+  }
+
+  .trust-item {
+    @apply flex flex-col items-center text-center;
+  }
+
+  .trust-icon {
+    @apply w-8 h-8 text-charcoal-600 mb-3;
+  }
+
+  .trust-label {
+    @apply text-xs uppercase tracking-wider font-medium text-charcoal-600;
+  }
+
+  /* Asset cards */
+  .asset-card {
+    @apply border border-charcoal-200 bg-white p-8 transition-all hover:border-green-accent-600 hover:shadow-md;
+  }
+
+  .asset-card-title {
+    @apply text-lg font-semibold text-charcoal-900 mb-3;
+  }
+
+  .asset-card-description {
+    @apply text-sm text-charcoal-600 leading-relaxed;
+  }
+
+  /* Step indicators */
+  .step-indicator {
+    @apply flex items-start gap-4 pb-8 last:pb-0;
+  }
+
+  .step-number {
+    @apply flex-shrink-0 w-10 h-10 rounded-full border-2 border-green-accent-600 flex items-center justify-center text-sm font-bold text-green-accent-700;
+  }
+
+  .step-content h3 {
+    @apply text-base font-semibold text-charcoal-900 mb-2;
+  }
+
+  .step-content p {
+    @apply text-sm text-charcoal-600;
+  }
+
+  /* Featured asset highlight */
+  .featured-asset {
+    @apply border-2 border-green-accent-600 bg-white p-8;
+  }
+
+  .asset-badge {
+    @apply inline-flex items-center px-3 py-1 text-xs font-medium tracking-wide uppercase bg-charcoal-100 text-charcoal-700;
+  }
+
+  /* Compliance UI mock */
+  .compliance-ui {
+    @apply border border-charcoal-200 bg-charcoal-50 p-6 font-mono text-xs;
+  }
+
+  .compliance-row {
+    @apply flex justify-between py-2 border-b border-charcoal-200 last:border-0;
+  }
+
+  .compliance-label {
+    @apply text-charcoal-600 uppercase tracking-wider;
+  }
+
+  .compliance-value {
+    @apply text-charcoal-900 font-semibold;
+  }
+
+  /* Institutional CTA buttons */
+  .btn-institutional-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide uppercase;
+    @apply bg-green-accent-700 text-white border-2 border-green-accent-700;
+    @apply transition-all hover:bg-green-accent-800 hover:border-green-accent-800;
+    @apply focus:outline-none focus:ring-2 focus:ring-green-accent-600 focus:ring-offset-2;
+  }
+
+  .btn-institutional-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide uppercase;
+    @apply bg-transparent text-charcoal-900 border-2 border-charcoal-300;
+    @apply transition-all hover:bg-charcoal-100 hover:border-charcoal-400;
+    @apply focus:outline-none focus:ring-2 focus:ring-charcoal-600 focus:ring-offset-2;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-16 lg:py-24;
+  }
+
+  /* Geometric accent divider */
+  .geometric-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-charcoal-300 to-transparent;
+  }
+
+  /* BB Role Card (Who This Platform Is For) */
+  .bb-role-card {
+    @apply border border-charcoal-200 bg-white p-8 lg:p-12;
+  }
+
+  /* Access Form (Information Gathering) */
+  .access-form {
+    @apply space-y-6;
+  }
+
+  .form-group {
+    @apply space-y-2;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-charcoal-700 uppercase tracking-wider;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 border border-charcoal-300 bg-white text-charcoal-900;
+    @apply focus:outline-none focus:ring-2 focus:ring-green-accent-600 focus:border-transparent;
+    @apply transition-all placeholder:text-charcoal-400;
+  }
+
+  .form-notice {
+    @apply border-l-4 border-charcoal-300 bg-charcoal-50 p-4;
+  }
+
+  .form-actions {
+    @apply pt-4;
+  }
+
+  /* Dashboard Preview Mock */
+  .dashboard-mock {
+    @apply border border-charcoal-300 bg-white overflow-hidden;
+  }
+
+  .dashboard-header {
+    @apply bg-charcoal-100 border-b border-charcoal-300 px-6 py-4;
+  }
+
+  .dashboard-section {
+    @apply border-b border-charcoal-200 px-6 py-6 last:border-b-0;
+  }
+
+  .dashboard-section-title {
+    @apply text-xs uppercase tracking-wider font-semibold text-charcoal-500 mb-4;
+  }
+
+  .dashboard-row {
+    @apply flex items-center justify-between py-3 border-b border-charcoal-100 last:border-b-0;
+  }
+
+  .dashboard-label {
+    @apply text-sm text-charcoal-600;
+  }
+
+  .dashboard-value {
+    @apply text-sm font-medium text-charcoal-900;
+  }
+
+  .dashboard-badge {
+    @apply inline-flex items-center px-3 py-1 text-xs font-medium uppercase tracking-wider;
+  }
+
+  .dashboard-badge-active {
+    @apply bg-green-accent-100 text-green-accent-800 border border-green-accent-300;
+  }
+
+  .dashboard-btn-secondary {
+    @apply inline-flex items-center px-4 py-2 text-xs font-medium uppercase tracking-wider;
+    @apply bg-white text-charcoal-700 border border-charcoal-300;
+    @apply transition-all hover:bg-charcoal-50 hover:border-charcoal-400;
+    @apply focus:outline-none focus:ring-2 focus:ring-charcoal-500;
+  }
+
+  /* Access Request Messages */
+  .access-message {
+    @apply fixed bottom-8 right-8 z-50 max-w-md px-6 py-4 border-l-4 shadow-lg;
+    @apply animate-slide-in-right;
+  }
+
+  .access-message-success {
+    @apply bg-green-accent-50 border-green-accent-600 text-green-accent-900;
+  }
+
+  .access-message-error {
+    @apply bg-red-50 border-red-600 text-red-900;
+  }
+
+  .access-message p {
+    @apply text-sm font-medium m-0;
+  }
+
+  /* RCP Form Styling - Institutional Theme Integration */
+  .rcp_form {
+    @apply max-w-4xl mx-auto;
+  }
+
+  .rcp_form .rcp_header {
+    @apply text-2xl font-bold text-charcoal-900 mb-6 text-center;
+  }
+
+  .rcp_form .rcp_login_link,
+  .rcp_form .rcp_message {
+    @apply text-sm text-charcoal-600 mb-6 text-center;
+  }
+
+  .rcp_form .rcp_message a {
+    @apply text-green-accent-700 hover:text-green-accent-800 font-medium underline;
+  }
+
+  .rcp_form fieldset {
+    @apply border-0 p-0 mb-6;
+  }
+
+  .rcp_form legend {
+    @apply text-lg font-semibold text-charcoal-900 mb-4;
+  }
+
+  .rcp_form label {
+    @apply block text-sm font-medium text-charcoal-700 mb-2 uppercase tracking-wider;
+  }
+
+  /* Ensure all RCP inputs have consistent full width */
+  .rcp_form input[type="text"],
+  .rcp_form input[type="email"],
+  .rcp_form input[type="password"],
+  .rcp_form input[type="tel"],
+  .rcp_form select,
+  .rcp_form textarea {
+    @apply w-full px-4 py-3 border border-charcoal-300 bg-white text-charcoal-900;
+    @apply focus:outline-none focus:ring-2 focus:ring-green-accent-600 focus:border-transparent;
+    @apply transition-all;
+  }
+
+  /* Override any inline styles or RCP defaults */
+  .rcp_form p {
+    @apply mb-0;
+  }
+
+  .rcp_form .inline,
+  .rcp_form .inline-block {
+    @apply block w-full;
+  }
+
+  .rcp_form input[type="radio"],
+  .rcp_form input[type="checkbox"] {
+    @apply mr-2 text-green-accent-700 focus:ring-green-accent-600;
+  }
+
+  .rcp_form .rcp_subscription_level {
+    @apply border border-charcoal-200 p-6 mb-4 transition-all;
+    @apply hover:border-green-accent-600 hover:bg-green-accent-50;
+  }
+
+  .rcp_form .rcp_subscription_level input[type="radio"]:checked + label {
+    @apply font-semibold text-green-accent-700;
+  }
+
+  .rcp_form #rcp_submit {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide uppercase;
+    @apply bg-green-accent-700 text-white border-2 border-green-accent-700;
+    @apply transition-all hover:bg-green-accent-800 hover:border-green-accent-800;
+    @apply focus:outline-none focus:ring-2 focus:ring-green-accent-600 focus:ring-offset-2;
+    @apply cursor-pointer;
+  }
+
+  .rcp_form .rcp_gateway_fields {
+    @apply border border-charcoal-200 p-6 mt-6 bg-charcoal-50;
+  }
+
+  .rcp_form .rcp_auto_renew_field label {
+    @apply flex items-center text-sm font-normal normal-case tracking-normal;
+  }
+
+  .rcp_form .rcp_errors,
+  .rcp_form .rcp_error {
+    @apply bg-red-50 border-l-4 border-red-600 text-red-900 p-4 mb-6;
+  }
+
+  .rcp_form .rcp_success {
+    @apply bg-green-accent-50 border-l-4 border-green-accent-600 text-green-accent-900 p-4 mb-6;
+  }
+
+  .rcp_form .rcp_registration_total {
+    @apply pt-4 mt-6;
+  }
+
+  .rcp_form .rcp_total_amount {
+    @apply text-2xl font-bold text-charcoal-900;
+  }
+
+  /* Custom GREEN IP Registration Form Styles */
+  .green-ip-registration-form .form-field {
+    @apply mb-0;
+  }
+
+  .green-ip-registration-form .form-label {
+    @apply block text-sm font-medium text-charcoal-700 mb-2 uppercase tracking-wider;
+  }
+
+  .green-ip-registration-form .form-input {
+    @apply w-full px-4 py-3 border border-charcoal-300 bg-white text-charcoal-900;
+    @apply focus:outline-none focus:ring-2 focus:ring-green-accent-600 focus:border-transparent;
+    @apply transition-all;
+  }
+
+  .green-ip-registration-form fieldset {
+    @apply border-0 p-0;
+  }
+
+  .green-ip-registration-form legend {
+    @apply text-lg font-semibold text-charcoal-900 mb-6 pb-2 border-b-2 border-charcoal-200;
+  }
+
+  .green-ip-registration-form .membership-level-card {
+    @apply border border-charcoal-300 p-6 transition-all;
+    @apply hover:border-green-accent-600 hover:bg-green-accent-50 hover:shadow-md;
+  }
+
+  .green-ip-registration-form .membership-level-card:has(input:checked) {
+    @apply border-green-accent-600 bg-green-accent-50 shadow-md;
+  }
+
+  .green-ip-registration-form .rcp_errors,
+  .green-ip-registration-form .rcp_error {
+    @apply bg-red-50 border-l-4 border-red-600 text-red-900 p-4 mb-6;
+  }
+
+  .green-ip-registration-form .rcp_success {
+    @apply bg-green-accent-50 border-l-4 border-green-accent-600 text-green-accent-900 p-4 mb-6;
+  }
+
+  .green-ip-registration-form .rcp_gateway_fields {
+    @apply bg-transparent border-0 p-0;
+  }
+
+  /* Asset Archive & Single Styles */
+  .asset-card {
+    @apply bg-white border border-charcoal-200 hover:border-green-accent-600 transition-all;
+  }
+
+  .asset-metadata-grid {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-4;
+  }
+
+  .asset-badge {
+    @apply inline-flex items-center px-3 py-1 text-xs font-medium border;
+  }
+
+  /* Line clamp utilities for asset cards */
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Utility Layer Customizations */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
